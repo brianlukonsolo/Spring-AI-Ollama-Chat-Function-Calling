@@ -1,7 +1,7 @@
 {
 	"info": {
-		"_postman_id": "338d8052-ce51-4d43-9d27-13747b2e6055",
-		"name": "Spring AI - Ollama Chat",
+		"_postman_id": "d91bb724-15cc-4c02-8ce3-0e6de7b30cf2",
+		"name": "Spring AI - Ollama Chat Function Calling",
 		"description": "Postman collection for POST /api/chat on http://localhost:8081, plus Actuator endpoints.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "10652289"
@@ -177,55 +177,27 @@
 		},
 		{
 			"name": "Application",
-			"item": []
-		},
-		{
-			"name": "Chat",
-			"event": [
+			"item": [
 				{
-					"listen": "test",
-					"script": {
-						"type": "text/javascript",
-						"exec": [
-							"// Basic tests",
-							"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
-							"pm.test('Response has question and answer', function () {",
-							"  const json = pm.response.json();",
-							"  pm.expect(json).to.have.property('question');",
-							"  pm.expect(json).to.have.property('answer');",
-							"});"
-						]
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [
-					{
-						"key": "Content-Type",
-						"value": "application/json"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n  \"question\": \"What is the capital of Zambia and what foods are eaten in the country?\"\n}"
-				},
-				"url": {
-					"raw": "{{baseUrl}}/api/chat",
-					"host": [
-						"{{baseUrl}}"
+					"name": "Chat",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"// Basic tests",
+									"pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Response has question and answer', function () {",
+									"  const json = pm.response.json();",
+									"  pm.expect(json).to.have.property('question');",
+									"  pm.expect(json).to.have.property('answer');",
+									"});"
+								]
+							}
+						}
 					],
-					"path": [
-						"api",
-						"chat"
-					]
-				},
-				"description": "Calls the chat endpoint with a question and returns an answer."
-			},
-			"response": [
-				{
-					"name": "Example 200",
-					"originalRequest": {
+					"request": {
 						"method": "POST",
 						"header": [
 							{
@@ -235,7 +207,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\"question\": \"What is the capital of Zambia?\"}"
+							"raw": "{\n  \"question\": \"What is the capital of Zambia and what foods are eaten in the country?\"\n}"
 						},
 						"url": {
 							"raw": "{{baseUrl}}/api/chat",
@@ -246,19 +218,87 @@
 								"api",
 								"chat"
 							]
-						}
+						},
+						"description": "Calls the chat endpoint with a question and returns an answer."
 					},
-					"status": "OK",
-					"code": 200,
-					"_postman_previewlanguage": "json",
-					"header": [
+					"response": [
 						{
-							"key": "Content-Type",
-							"value": "application/json"
+							"name": "Example 200",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\"question\": \"What is the capital of Zambia?\"}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/chat",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"chat"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"question\": \"What is the capital of Zambia?\",\n  \"answer\": \"Lusaka.\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Function Calling",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
 						}
 					],
-					"cookie": [],
-					"body": "{\n  \"question\": \"What is the capital of Zambia?\",\n  \"answer\": \"Lusaka.\"\n}"
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"company\": \"Facebook\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/function-calling",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"function-calling"
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		}
