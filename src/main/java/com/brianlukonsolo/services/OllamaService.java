@@ -20,10 +20,6 @@ public class OllamaService {
 	public OllamaService(ChatClient.Builder builder) {
 		chatClient = builder.defaultAdvisors(new MessageChatMemoryAdvisor(new InMemoryChatMemory())).build();
 	}
-	
-	public ChatResponse generateAnswer(String question) {
-		return chatClient.prompt(question).call().chatResponse();
-	}
 
     public String getStockPrice(String company) {
 

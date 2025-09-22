@@ -1,8 +1,9 @@
 package com.brianlukonsolo.Controller;
 
+import com.brianlukonsolo.dto.StockPriceRequest;
+import com.brianlukonsolo.dto.StockPriceResponse;
 import com.brianlukonsolo.services.OllamaService;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,15 +16,6 @@ public class FunctionCallingController {
     public FunctionCallingController(OllamaService service) {
         this.service = service;
     }
-
-    // Request DTO
-    public record StockPriceRequest(
-            @NotBlank(message = "company must not be blank")
-            String company
-    ) {}
-
-    // Response DTO
-    public record StockPriceResponse(String company, String answer) {}
 
     @PostMapping(
             value = "/function-calling",
