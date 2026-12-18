@@ -1,3 +1,9 @@
+<p align="center"><img src="docs/site/logo.svg" width="90" alt="Spring AI · Function Calling project mark"></p>
+
+<p align="center">🌐 <strong><a href="https://brianlukonsolo.github.io/Spring-AI-Ollama-Chat-Function-Calling/">Open the live project page →</a></strong></p>
+
+<p align="center"><img src="docs/site/preview.gif" width="800" alt="Recorded browser companion preview for Spring AI · Function Calling; no backend execution is implied"></p>
+
 # Spring AI - Ollama Chat Function Calling
 The bare minimum setup required to chat with locally running Ollama AI models. This project demonstrates how to extend an LLM with custom function calls, enabling it to execute domain-specific logic and return responses based on the function’s results.
 ## Architecture
@@ -45,3 +51,7 @@ and finally
 
 ## Developer details
 - Brian Lukonsolo
+
+## 🌐 GitHub Pages
+
+The [live project page](https://brianlukonsolo.github.io/Spring-AI-Ollama-Chat-Function-Calling/) publishes from **`main` → `/docs`**. Its browser companion is static; use the original application instructions for backend, model, database or compiler execution. Edit `docs/index.html` and `docs/site/` to update the site. The project logo and GIF above preview the browser page.
